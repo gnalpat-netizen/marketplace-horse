@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>MeraGhoda - Horse Marketplace</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <style>
+  /* Logo styling */
+.logo img {
+  height: 120px;          /* increase size here */
+  width: auto;            /* keep proportions */
+  display: block;         /* ensures clean alignment */
+}
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      padding-bottom: 80px; /* space for sticky footer */
+    }
+
+    /* Navbar */
+    .navbar {
+      background: #ffffff;
+      color: #000000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 30px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .navbar .left {
+      display: flex;
+      align-items: center;
+    }
+
+    /* Logo styling */
+    .logo {
+      display: flex;
+      align-items: center;
+      margin-right: 15px;
+    }
+
+    .logo img {
+      height: 40px;
+      margin-right: 8px;
+    }
+
+    .logo span {
+      font-weight: bold;
+      font-size: 22px;
+      color: #000;
+    }
+
+    .navbar select {
+      padding: 5px;
+      font-size: 14px;
+    }
+
+    .navbar .right a {
+      color: #000000;
+      margin-left: 25px;
+      text-decoration: none;
+      font-size: 15px;
+    }
+
+    /* Hero Banner */
+    .banner {
+      background: linear-gradient(135deg, #001f3f, #001233);
+      color: white;
+      text-align: center;
+      padding: 80px 20px;
+    }
+    .banner h1 { font-size: 36px; margin-bottom: 20px; }
+    .banner p { font-size: 18px; margin-bottom: 30px; }
+    .search-bar { margin: 20px auto; max-width: 500px; display: flex; }
+    .search-bar input { flex: 1; padding: 10px; }
+    .search-bar input::placeholder { color: #888; font-style: italic; }
+    .search-bar button { padding: 10px 20px; background: green; color: white; border: none; }
+    .actions { margin: 30px; text-align: center; }
+    .actions button {
+      margin: 10px; padding: 15px 30px; font-size: 16px;
+      background: #FFD700; color: black; border: none; font-weight: bold;
+    }
+
+    /* Featured Horses */
+    .featured { margin: 40px; text-align: center; }
+    .featured h2 { margin-bottom: 20px; }
+    .featured-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px; justify-items: center;
+    }
+    .horse-card {
+      width: 100%; max-width: 220px;
+      border: 1px solid #ccc; border-radius: 8px;
+      overflow: hidden; background: #fff;
+    }
+    .horse-card img { width: 100%; height: 150px; object-fit: cover; }
+    .horse-card .info { padding: 10px; }
+
+    /* Categories */
+    .categories {
+      display: flex; justify-content: center; flex-wrap: wrap; margin: 40px;
+    }
+    .category {
+      width: 95px; height: 95px; margin: 8px;
+      background: #fdf5e6;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      border-radius: 12px; font-weight: bold; font-size: 13px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .category i { font-size: 20px; margin-bottom: 5px; color: #444; }
+
+    /* Disclaimer */
+    .disclaimer {
+      background:#f9f9f9; padding:20px; text-align:center; font-size:14px; color:#555;
+    }
+
+    /* Footer */
+    .sticky-footer {
+      position:fixed; bottom:0; left:0; width:100%;
+      background:#333; color:white; text-align:center;
+      padding:10px; font-size:14px;
+    }
+    .sticky-footer a { color:white; margin:0 15px; text-decoration:none; }
+    .sticky-footer .mini { margin-top:5px; font-size:11px; color:#ccc; }
+
+    /* Responsive Media Queries */
+    @media (max-width: 768px) {
+      .navbar { flex-direction: column; align-items: flex-start; }
+      .navbar .right a { margin-left: 10px; }
+      .banner { padding: 50px 15px; }
+      .banner h1 { font-size: 28px; }
+      .banner p { font-size: 16px; }
+      .actions button { width: 100%; margin: 8px 0; }
+      .featured-list { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+  /* Navbar stacks vertically */
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px;
+  }
+  .navbar .right {
+    flex-direction: column;
+    width: 100%;
+  }
+  .navbar .right a {
+    display: block;
+    width: 100%;
+    margin: 5px 0;
+    font-size: 14px;
+  }
+
+  /* Banner text */
+  .banner h1 {
+    font-size: 20px;
+    line-height: 1.2;
+  }
+  .banner p {
+    font-size: 13px;
+  }
+
+  /* Search bar stacked */
+  .search-bar {
+    flex-direction: column;
+    width: 100%;
+  }
+  .search-bar input,
+  .search-bar button {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+
+  /* Buttons full width */
+  .actions button {
+    width: 100%;
+    margin: 8px 0;
+    font-size: 15px;
+  }
+
+  /* Horses: force single column */
+  .featured-list {
+    display: grid;
+    grid-template-columns: 1fr !important;
+    gap: 15px;
+  }
+
+  /* Categories smaller */
+  .category {
+    width: 70px;
+    height: 70px;
+    font-size: 11px;
+  }
+
+  /* Footer smaller */
+  .sticky-footer {
+    font-size: 11px;
+    padding: 6px;
+    text-align: center;
+  }
+}@media (max-width: 480px) {
+      .banner { padding: 30px 10px; }
+      .banner h1 { font-size: 22px; }
+      .banner p { font-size: 14px; }
+      .featured-list { grid-template-columns: 1fr; }
+      .category { width: 80px; height: 80px; font-size: 12px; }
+      .sticky-footer { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <div class="navbar">
+  <div class="left">
+    <div class="logo">
+      <img src="logo.png" alt="MeraGhoda Logo">
+    </div>
+    <select>
+      <option selected disabled>Select Location</option>
+      <option>Delhi</option>
+      <option>Mumbai</option>
+      <option>Bangalore</option>
+      <option>Chennai</option>
+      <option>Kolkata</option>
+      <option>Hyderabad</option>
+    </select>
+  </div>
+  <div class="right">
+    <a href="#">&#10084; Wishlist</a>
+    <a href="#">Login/Register</a>
+    <a href="#">Account</a>
+  </div>
+</div>
+
+  <!-- Hero Banner -->
+  <div class="banner">
+    <h1>Find Your Perfect Horse</h1>
+    <p>From show horses to family companions — explore trusted listings and discover the one that matches your spirit.</p>
+    <div class="search-bar">
+      <input type="text" placeholder="Search horses, breed, keyword">
+      <button>Search</button>
+    </div>
+    <div class="actions">
+      <button>Browse Horses</button>
+      <button>Post Horse</button>
+    </div>
+  </div>
+
+  <!-- Featured Horses -->
+  <div class="featured">
+  <h2>Featured Horses</h2>
+  <div class="featured-list">
+    <!-- Example horse cards -->
+    <div class="horse-card">
+      <img src="horse1.jpg" alt="Horse 1">
+      <div class="info">
+        <h3>Arabian Stallion</h3>
+        <p>₹2,50,000 • Delhi</p>
+      </div>
+    </div>
+    <div class="horse-card">
+      <img src="horse2.jpg" alt="Horse 2">
+      <div class="info">
+        <h3>Mare - Family Companion</h3>
+        <p>₹1,20,000 • Mumbai</p>
+      </div>
+    </div>
+    <div class="horse-card">
+      <img src="horse3.jpg" alt="Horse 3">
+      <div class="info">
+        <h3>Thoroughbred Gelding</h3>
+        <p>₹3,00,000 • Bangalore</p>
+      </div>
+    </div>
+    <div class="horse-card">
+      <img src="horse4.jpg" alt="Horse 4">
+      <div class="info">
+        <h3>Pony - Kids Friendly</h3>
+        <p>₹80,000 • Chennai</p>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- Categories -->
+  <div class="categories">
+    <div class="category"><i class="fas fa-horse"></i>Filly</div>
+    <div class="category"><i class="fas fa-horse-head"></i>Colt</div>
+    <div class="category"><i class="fas fa-horse"></i>Foal</div>
+    <div class="category"><i class="fas fa-horse"></i>Stallion</div>
+    <div class="category"><i class="fas fa-horse-head"></i>Mare</div>
+    <div class="category"><i class="fas fa-horse"></i>Gelding</div>
+    <div class="category"><i class="fas fa-horse-head"></i>Stud Service</div>
+  </div>
+
+  <!-- Disclaimer -->
+  <div class="disclaimer">
+    <p><strong>Disclaimer:</strong> MeraGhoda is a marketplace platform connecting horse buyers and sellers. 
+    We do not own, inspect, or guarantee the horses listed. All transactions, negotiations, and agreements
+    are solely between buyers and sellers.</p>
+  </div>
+
+  <!-- Persistent Footer -->
+  <div class="sticky-footer">
+    <p>&copy; 2026 MeraGhoda • India’s Trusted Equine Platform</p>
+    <div class="mini">
+      <a href="#">Privacy Policy</a> | 
+      <a href="#">Terms of Use</a> | 
+      <a href="#">Contact</a>
+    </div>
+  </div>
+</body>
+</html>
+
